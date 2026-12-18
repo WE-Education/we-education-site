@@ -835,6 +835,16 @@ body{
 .contact-details{width:fit-content;max-width:100%;margin-left:auto!important;margin-right:auto!important;align-items:stretch!important}
 .contact-row{justify-content:flex-start!important;text-align:left!important}
 .contact-row .contact-lbl,.contact-row .contact-val{text-align:left!important}
+.contact-form,.contact-form .field-label{text-align:left!important}
+.contact-form .field-label{display:block}
+.qr-container{align-items:stretch!important}
+.qr-box{display:flex!important;flex-direction:column;align-items:center}
+.qr-box img{width:120px!important;height:120px!important;object-fit:contain;display:block;margin:0 auto}
+.qr-box .qr-hint,.qr-box .qr-btn{margin-top:auto}
+.contact-details{display:grid!important;grid-template-columns:repeat(2,minmax(0,auto));column-gap:3rem;row-gap:1.5rem}
+.contact-details .contact-row:last-child{grid-column:1 / -1}
+@media (max-width:600px){.contact-details{grid-template-columns:1fr}}
+@media (max-width:768px){.qr-container{flex-direction:row!important;flex-wrap:nowrap!important;gap:1rem!important;justify-content:center}.qr-box{width:46%!important;max-width:180px!important;padding:1rem .75rem!important}.qr-box img{width:110px!important;height:110px!important}}
 </style>
 </head>
 <body>
@@ -1204,7 +1214,7 @@ body{
       <h4>WeChat</h4>
       <img src="./images/wechat.png" alt="WeChat QR code">
       <p>Scan to chat with us</p>
-      <p class="qr-hint">On a phone: long-press or screenshot the code, then in WeChat tap + › Scan › Album.</p>
+      <p class="qr-hint">On a phone: screenshot, then scan from your album in WeChat.</p>
     </div>
 
     <div class="qr-box">
