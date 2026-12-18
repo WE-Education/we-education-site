@@ -81,6 +81,17 @@ nav{
 .nav-links a:hover{color:var(--purple)}
 .nav-cta{background:var(--orange);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:.6rem 1.2rem;border-radius:8px}
 .nav-cta:hover{background:var(--purple)}
+.menu-btn{display:none;background:none;border:0;font-size:28px;line-height:1;color:var(--ink);cursor:pointer;padding:6px 8px;margin-left:.5rem}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:72px;left:0;right:0;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.12);padding:.5rem 1.5rem 1rem;z-index:200}
+  nav.open .nav-links a{display:block;padding:.85rem 0;font-size:16px;border-bottom:1px solid #eee}
+}
+.brand-note{font-size:14px;color:#666;margin:-.25rem 0 1.25rem}
+.video-note{font-size:12.5px;color:rgba(255,255,255,.65);margin-top:.6rem;line-height:1.5}
+.best-for{font-size:13.5px;color:var(--purple);font-weight:600;margin:.25rem 0 .75rem}
+.qr-btn{display:inline-block;margin-top:.5rem;background:#25D366;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:.55rem 1rem;border-radius:8px}
+.qr-hint{font-size:12px;color:rgba(255,255,255,.6);margin-top:.4rem}
 @media (max-width:900px){.nav-links{display:none}}
 .brand-strip{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
 .brand-strip img{height:64px;width:auto;display:block}
@@ -834,8 +845,10 @@ body{
     <li><a href="https://robotlab.co.nz" target="_blank" rel="noopener">Robotlab</a></li>
     <li><a href="#enquiry">Contact</a></li>
   </ul>
+<script>document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){var n=document.querySelector('nav');n.classList.remove('open');var b=document.querySelector('.menu-btn');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false')}})})</script>
 
 <a href="#enquiry" class="nav-cta">Get in Touch</a>
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="var n=this.parentNode;n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'));this.textContent=n.classList.contains('open')?'✕':'☰'">☰</button>
 </nav>
 <!-- ── HERO ── -->
 <section class="hero">
@@ -934,6 +947,7 @@ body{
           allowfullscreen>
         </iframe>
       </div>
+      <p class="video-note">This video was filmed when our exchange programme ran under the WE Education name. The programme is now WE Exchange, part of WE Horizon.</p>
     </div>
 
   </div>
@@ -945,6 +959,7 @@ body{
     <div class="section-header">
       <div>
         <div class="brand-strip"><img src="./images/we-exchange.png" alt="WE Exchange"></div>
+        <p class="brand-note">WE Exchange is the student exchange and study tour brand of WE Horizon.</p>
         <div class="overline">What We Offer</div>
         <h2 class="sec-h2">Three Pathways,<br>Endless Possibilities</h2>
       </div>
@@ -959,11 +974,12 @@ body{
         <div class="prog-body">
           <h3>International Student Exchange</h3>
           <div class="prog-meta">
-            <span class="prog-meta-tag">⏱ From 2 weeks</span>
-            <span class="prog-meta-tag">📍 NZ mainstream schools</span>
+            <span class="prog-meta-tag">⏱ About 2 weeks</span>
+            <span class="prog-meta-tag">📍 NZ &amp; China partner schools</span>
           </div>
-          <p>Join a real New Zealand school, attend classes with local students, and experience authentic Kiwi campus life. Our exchange programme specialises in facilitating deep cultural connections between Chinese and New Zealand students.</p>
-          <a href="#enquiry" class="prog-link">Learn more</a>
+          <p>A two-way exchange between partner schools in New Zealand and China. Students spend around two weeks at their sister school, are paired with a buddy, and later welcome their buddy in return — so friendships continue after the trip.</p>
+          <p class="best-for">Best for: students at our NZ and Chinese partner schools who want a reciprocal school and cultural exchange.</p>
+          <a href="#enquiry" class="prog-link">Enquire now</a>
         </div>
       </div>
       <div class="prog-card">
@@ -974,11 +990,12 @@ body{
         <div class="prog-body">
           <h3>Short-Term Study Tour</h3>
           <div class="prog-meta">
-            <span class="prog-meta-tag">⏱ From 2 weeks</span>
+            <span class="prog-meta-tag">⏱ 1–4 weeks</span>
             <span class="prog-meta-tag">📍 New Zealand</span>
           </div>
-          <p>Experience the best of New Zealand's education and culture in just two weeks. Students attend mainstream classes alongside locals and are matched with a Kiwi buddy through our unique 1:1 system — forming friendships that last a lifetime.</p>
-          <a href="#enquiry" class="prog-link">Learn more</a>
+          <p>A one-way group programme for Chinese students visiting New Zealand. Students join classes at a New Zealand school for one to four weeks, with a 1:1 Kiwi buddy and guided cultural excursions. No return visit is required.</p>
+          <p class="best-for">Best for: school groups and families from China looking for a short New Zealand immersion during school holidays.</p>
+          <a href="#enquiry" class="prog-link">Enquire now</a>
         </div>
       </div>
       <div class="prog-card">
@@ -992,8 +1009,8 @@ body{
             <span class="prog-meta-tag">⏱ 1+ academic year</span>
             <span class="prog-meta-tag">📍 Nationwide NZ</span>
           </div>
-          <p>From school selection and visa applications to accommodation and settling in, we provide end-to-end support for students planning to study in New Zealand for a full year or more. Focus on learning — we handle the rest.</p>
-          <a href="#enquiry" class="prog-link">Learn more</a>
+          <p>From school selection and visa guidance (through licensed immigration advisers) to accommodation and settling in, we provide end-to-end support for students planning to study in New Zealand for a full year or more. Focus on learning — we handle the rest.</p>
+          <a href="#enquiry" class="prog-link">Enquire now</a>
         </div>
       </div>
     </div>
@@ -1096,7 +1113,7 @@ body{
         <ul class="serve-list">
           <li><span class="check check-purple">✓</span>Enrolment in NZ mainstream schools</li>
           <li><span class="check check-purple">✓</span>1:1 Kiwi Buddy matching</li>
-          <li><span class="check check-purple">✓</span>Visa application assistance</li>
+          <li><span class="check check-purple">✓</span>Visa guidance via licensed immigration advisers</li>
           <li><span class="check check-purple">✓</span>Accommodation coordination with host schools</li>
           <li><span class="check check-purple">✓</span>Bilingual advisor support (English &amp; Mandarin)</li>
           <li><span class="check check-purple">✓</span>Airport pickup &amp; orientation</li>
@@ -1120,14 +1137,14 @@ body{
 </section>
 
 <!-- ── TESTIMONIALS ── -->
-<section class="testi-sec" id="testimonials">
+<section class="testi-sec" id="testimonials" hidden>
   <div class="testi-inner">
     <div class="overline">Student Stories</div>
     <h2 class="sec-h2">Their Growth Is Our Pride</h2>
     <div class="testi-grid">
       <div class="testi-card">
         <div class="testi-stars">★★★★★</div>
-        <blockquote>"My exchange semester in New Zealand completely changed me. WE Horizon arranged everything perfectly — I just had to focus on learning and making friends."</blockquote>
+        <blockquote>"My exchange term in New Zealand completely changed me. WE Horizon arranged everything perfectly — I just had to focus on learning and making friends."</blockquote>
         <div class="testi-author">
           <div class="testi-avatar av-p">L</div>
           <div>
@@ -1178,14 +1195,16 @@ body{
   <div class="qr-container">
     <div class="qr-box">
       <h4>WeChat</h4>
-      <img src="./images/wechat.png">
+      <img src="./images/wechat.png" alt="WeChat QR code">
       <p>Scan to chat with us</p>
+      <p class="qr-hint">On a phone: long-press or screenshot the code, then in WeChat tap + › Scan › Album.</p>
     </div>
 
     <div class="qr-box">
       <h4>WhatsApp</h4>
-      <img src="./images/whatsapp.png">
+      <img src="./images/whatsapp.png" alt="WhatsApp QR code">
       <p>Scan to chat with us</p>
+      <a class="qr-btn" href="https://wa.me/qr/NWFKZYP5DXZAA1" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
   </div>
 
@@ -1214,6 +1233,14 @@ body{
       <div class="contact-ico">📞</div>
       <div>
         <div class="contact-lbl">Phone</div>
+        <div class="contact-val"><a href="tel:+64221305155" style="color:inherit">+64 22 130 5155</a></div>
+      </div>
+    </div>
+
+    <div class="contact-row">
+      <div class="contact-ico">🚨</div>
+      <div>
+        <div class="contact-lbl">24-hour Emergency</div>
         <div class="contact-val"><a href="tel:+64221655155" style="color:inherit">+64 22 165 5155</a></div>
       </div>
     </div>
@@ -1283,7 +1310,6 @@ body{
       <ul>
         <li><a href="#about">About WE Horizon</a></li>
         <li><a href="#students">Who We Serve</a></li>
-        <li><a href="#testimonials">Student Stories</a></li>
         <li><a href="#enquiry">Contact Us</a></li>
         <li><a href="mailto:exchange@wehorizon.co.nz">exchange@wehorizon.co.nz</a></li>
       </ul>
